@@ -1,0 +1,90 @@
+{
+  "brand": {
+    "name": "NOVA AI",
+    "header_tag": "AUTONOMOUS INTELLIGENCE ENGINE",
+    "primary_font": "arialbd.ttf",
+    "body_font": "arial.ttf"
+  },
+  "audio": {
+    "bpm": 124,
+    "sample_rate": 44100,
+    "duration_sec": 30.0,
+    "enable_tts": true,
+    "tts_provider": "google_ai_studio",
+    "voice_name": "Puck",
+    "tts_rate": 0,
+    "chords": [
+      [146.83, 174.61, 220.00],
+      [116.54, 146.83, 174.61],
+      [130.81, 164.81, 196.00],
+      [98.00, 123.47, 146.83]
+    ]
+  },
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "badge": "NEXT-GEN COGNITION",
+      "headline": "SPEED MEETS AUTONOMY",
+      "subline": "In the era of hyper-scale intelligence, execution is everything.",
+      "accent": [99, 102, 241],
+      "vo": "In the era of hyper-scale intelligence, speed is nothing without autonomy."
+    },
+    {
+      "start": 6.0,
+      "end": 13.0,
+      "badge": "INTRODUCING NOVA",
+      "headline": "THE COGNITIVE OS",
+      "subline": "A reactive operating layer that plans, reasons, and builds with you.",
+      "accent": [56, 189, 248],
+      "vo": "Introducing Nova AI. The cognitive operating layer that thinks, plans, and builds alongside you."
+    },
+    {
+      "start": 13.0,
+      "end": 21.0,
+      "badge": "CORE ARCHITECTURE",
+      "headline": "ORCHESTRATE. ADAPT. SCALE.",
+      "subline": "Self-healing agent swarms and deterministic verification pipelines.",
+      "accent": [16, 185, 129],
+      "vo": "Real-time orchestration. Self-correcting neural agents. Unbounded execution."
+    },
+    {
+      "start": 21.0,
+      "end": 26.5,
+      "badge": "ENTERPRISE PROVEN",
+      "headline": "BUILT FOR PRODUCTION",
+      "subline": "Trusted by forward-thinking engineering teams globally.",
+      "accent": [244, 63, 94],
+      "vo": "Empowering developers and enterprise teams to pioneer the future of computing."
+    },
+    {
+      "start": 26.5,
+      "end": 30.0,
+      "badge": "LAUNCH TODAY",
+      "headline": "JOIN THE REVOLUTION",
+      "subline": "Deploy your first autonomous agent at nova-ai.io.",
+      "accent": [255, 180, 50],
+      "vo": "Deploy your first autonomous agent today at nova ai dot io."
+    }
+  ],
+  "formats": [
+    {
+      "name": "16x9",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30
+    },
+    {
+      "name": "1x1",
+      "width": 1080,
+      "height": 1080,
+      "fps": 30
+    },
+    {
+      "name": "9x16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30
+    }
+  ]
+}

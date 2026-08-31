@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pavan // Official Video Production Suite & Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #07090e;
+      --bg-secondary: #0e131f;
+      --bg-card: #141b2d;
+      --bg-card-hover: #1c263f;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --border-glow: rgba(0, 242, 255, 0.3);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --accent-cyan: #00F2FF;
+      --accent-amber: #FFB432;
+      --accent-emerald: #10B981;
+      --accent-purple: #A855F7;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Header */
+    .studio-header {
+      height: 70px;
+      background: rgba(14, 19, 31, 0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 28px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      background: rgba(0, 242, 255, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 242, 255, 0.3);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      letter-spacing: 0.8px;
+    }
+
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      color: #FFF;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Brand Selector */
+    .brand-select-toggle {
+      display: flex;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .brand-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 6px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .brand-btn.active {
+      background: var(--bg-card);
+      color: var(--accent-cyan);
+      border: 1px solid var(--border-glow);
+    }
+
+    /* Format Switcher */
+    .format-toggle {
+      display: flex;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--bg-card);
+      color: var(--accent-amber);
+    }
+
+    /* Main Grid Layout */
+    .studio-main {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 440px;
+      height: calc(100vh - 70px);
+      overflow: hidden;
+    }
+
+    /* Left: Viewport / Player */
+    .viewport-panel {
+      background: #04060A;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .player-mode-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      background: rgba(14, 19, 31, 0.7);
+      border: 1px solid var(--border-color);
+      padding: 4px 8px;
+      border-radius: 20px;
+    }
+
+    .mode-pill {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      font-family: var(--font-mono);
+      padding: 4px 12px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .mode-pill.active {
+      background: rgba(0, 242, 255, 0.2);
+      color: var(--accent-cyan);
+    }
+
+    .canvas-wrapper {
+      position: relative;
+      background: #000;
+      border-radius: 16px;
+      border: 1px solid var(--border-color);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 0 0 40px rgba(0, 242, 255, 0.05);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .canvas-wrapper.aspect-16-9 {
+      width: 100%;
+      max-width: 860px;
+      aspect-ratio: 16 / 9;
+    }
+
+    .canvas-wrapper.aspect-1-1 {
+      width: 100%;
+      max-width: 500px;
+      aspect-ratio: 1 / 1;
+    }
+
+    .canvas-wrapper.aspect-9-16 {
+      width: 100%;
+      max-width: 320px;
+      aspect-ratio: 9 / 16;
+    }
+
+    #videoCanvas, #renderedVideo {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    #renderedVideo {
+      display: none;
+      background: #000;
+    }
+
+    .overlay-hud {
+      position: absolute;
+      top: 16px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.7);
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Controls */
+    .timeline-container {
+      width: 100%;
+      max-width: 860px;
+      margin-top: 18px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    .timeline-bar-wrap {
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+
+    .timeline-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 4px;
+      position: relative;
+    }
+
+    .timeline-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-cyan), var(--accent-amber));
+      border-radius: 4px;
+    }
+
+    .timeline-handle {
+      width: 14px;
+      height: 14px;
+      background: #FFF;
+      border-radius: 50%;
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 12px var(--accent-cyan);
+      pointer-events: none;
+    }
+
+    .playback-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .ctrl-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-ctrl {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-ctrl:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--accent-cyan);
+      transform: translateY(-1px);
+    }
+
+    .btn-play-master {
+      background: var(--accent-cyan);
+      color: #04060A;
+      border: none;
+      width: 46px;
+      height: 46px;
+      font-weight: 800;
+    }
+
+    .btn-play-master:hover {
+      background: #33F5FF;
+      box-shadow: 0 0 16px rgba(0, 242, 255, 0.4);
+    }
+
+    .time-display {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .voice-badge {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent-emerald);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .voice-badge .dot {
+      width: 6px;
+      height: 6px;
+      background: var(--accent-emerald);
+      border-radius: 50%;
+      box-shadow: 0 0 6px var(--accent-emerald);
+    }
+
+    /* Right: Sidebar / Scenes / Deliverables */
+    .sidebar-panel {
+      background: var(--bg-secondary);
+      border-left: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .tab-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 16px 0;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      color: var(--accent-cyan);
+      border-bottom-color: var(--accent-cyan);
+      background: rgba(0, 242, 255, 0.04);
+    }
+
+    .tab-content {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: none;
+    }
+
+    .tab-content.active {
+      display: block;
+    }
+
+    .scene-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .scene-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--border-glow);
+      transform: translateX(4px);
+    }
+
+    .scene-card.active {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 242, 255, 0.08);
+      box-shadow: 0 0 15px rgba(0, 242, 255, 0.1);
+    }
+
+    .scene-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .scene-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .scene-time {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .scene-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #FFF;
+      margin-bottom: 4px;
+    }
+
+    .scene-vo {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.4;
+      font-style: italic;
+    }
+
+    /* Deliverables Tab */
+    .file-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .file-icon {
+      background: rgba(0, 242, 255, 0.12);
+      color: var(--accent-cyan);
+      border: 1px solid rgba(0, 242, 255, 0.3);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 8px 10px;
+      border-radius: 8px;
+    }
+
+    .file-meta {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .file-meta strong {
+      font-size: 13px;
+      color: #FFF;
+    }
+
+    .file-meta span {
+      font-size: 11px;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+
+    .btn-dl {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--accent-cyan);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-dl:hover {
+      background: var(--accent-cyan);
+      color: #04060A;
+    }
+
+    .audio-player-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .audio-player-card h4 {
+      font-size: 13px;
+      margin-bottom: 10px;
+      color: var(--accent-cyan);
+    }
+
+    audio {
+      width: 100%;
+      height: 36px;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="studio-header">
+    <div class="brand-group">
+      <div class="brand-badge">PROMO STUDIO V3</div>
+      <h1 class="brand-title" id="studioBrandTitle">PAVAN // Video Production Suite</h1>
+    </div>
+
+    <div class="header-actions">
+      <!-- Brand Switcher -->
+      <div class="brand-select-toggle">
+        <button class="brand-btn active" id="btnSelectPavan">PAVAN</button>
+        <button class="brand-btn" id="btnSelectNova">NOVA AI</button>
+      </div>
+
+      <!-- Format Switcher -->
+      <div class="format-toggle">
+        <button class="toggle-btn active" data-ratio="16/9" id="btn16x9">16:9 Landscape</button>
+        <button class="toggle-btn" data-ratio="1/1" id="btn1x1">1:1 Square</button>
+        <button class="toggle-btn" data-ratio="9/16" id="btn9x16">9:16 Vertical</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <main class="studio-main">
+    <!-- Viewport Panel -->
+    <section class="viewport-panel">
+      <!-- Player Mode Selector -->
+      <div class="player-mode-bar">
+        <button class="mode-pill active" id="modeCanvas">LIVE CANVAS ENGINE</button>
+        <button class="mode-pill" id="modeRendered">RENDERED 1080P MASTER</button>
+      </div>
+
+      <!-- Canvas / Video Box -->
+      <div class="canvas-wrapper aspect-16-9" id="canvasWrapper">
+        <canvas id="videoCanvas" width="1920" height="1080"></canvas>
+        <video id="renderedVideo" controls playsinline></video>
+        <div class="overlay-hud">
+          <span class="hud-tag" id="hudBrandTag">PAVAN // 1080P MASTER</span>
+          <span class="hud-time" id="hudTime">00:00:00 / 00:00:30</span>
+        </div>
+      </div>
+
+      <!-- Timeline & Playback Controls -->
+      <div class="timeline-container">
+        <div class="timeline-bar-wrap" id="timelineBarWrap">
+          <div class="timeline-bar" id="timelineBar">
+            <div class="timeline-fill" id="timelineFill"></div>
+            <div class="timeline-handle" id="timelineHandle"></div>
+          </div>
+        </div>
+
+        <div class="playback-controls">
+          <div class="ctrl-group">
+            <button class="btn-ctrl" id="btnRewind" title="Jump to Start">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" y1="19" x2="5" y2="5"/></svg>
+            </button>
+            <button class="btn-ctrl btn-play-master" id="btnPlay" title="Play/Pause">
+              <svg id="playIcon" width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </button>
+            <button class="btn-ctrl" id="btnAudioToggle" title="Mute/Unmute">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            </button>
+            <span class="time-display" id="timeDisplay">00:00.0 / 00:30.0</span>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="voice-badge">
+              <span class="dot"></span>
+              <span id="voiceBadgeText">GOOGLE AI STUDIO // CHARON</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sidebar Panel -->
+    <aside class="sidebar-panel">
+      <div class="sidebar-tabs">
+        <button class="tab-btn active" data-tab="scenes">Scenes & VO Script</button>
+        <button class="tab-btn" data-tab="deliverables">Master Audio & Files</button>
+      </div>
+
+      <!-- Scenes Tab -->
+      <div class="tab-content active" id="tabScenes">
+        <div class="scene-cards" id="sceneList"></div>
+      </div>
+
+      <!-- Deliverables & Audio Stems Tab -->
+      <div class="tab-content" id="tabDeliverables">
+        <!-- Audio Stem Player -->
+        <div class="audio-player-card">
+          <h4>Google AI Studio Voice Stem</h4>
+          <audio id="audioStemVoice" controls src="output/isolated_voiceover_track.wav"></audio>
+        </div>
+
+        <div class="audio-player-card">
+          <h4>Master Mixed Soundtrack (Ducked)</h4>
+          <audio id="audioStemMix" controls src="output/soundtrack.wav"></audio>
+        </div>
+
+        <div id="fileDownloadList">
+          <!-- Populated dynamically per active brand -->
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // Brand Data Matrix
+    const BRANDS = {
+      pavan: {
+        name: "PAVAN",
+        headerTag: "OFFICIAL PROMO",
+        voice: "GOOGLE AI STUDIO // CHARON",
+        folder: "output",
+        scenes: [
+          { id: 1, start: 0.0, end: 6.0, badge: "VISION & LEADERSHIP", headline: "MEET PAVAN", subline: "Turning bold ambition into structured momentum.", accent: "#FFB432", vo: "In a world that moves fast, how do you turn big ideas into lasting momentum?" },
+          { id: 2, start: 6.0, end: 13.0, badge: "THE APPROACH", headline: "PRECISION IN MOTION", subline: "Cutting through the noise with clarity, strategy, and execution.", accent: "#00F2FF", vo: "Noise slows us down. But clarity creates direction." },
+          { id: 3, start: 13.0, end: 21.0, badge: "CORE PILLARS", headline: "INNOVATE. EXECUTE. SCALE.", subline: "Delivering measurable results across modern digital landscapes.", accent: "#10B981", vo: "Meet Pavan. Blending strategic innovation with relentless execution to scale what matters." },
+          { id: 4, start: 21.0, end: 26.5, badge: "GLOBAL IMPACT", headline: "TRUSTED BY VISIONARIES", subline: "Empowering businesses and communities to reach the next horizon.", accent: "#A855F7", vo: "Trusted by innovators and teams across the digital landscape." },
+          { id: 5, start: 26.5, end: 30.0, badge: "CONNECT TODAY", headline: "START YOUR JOURNEY", subline: "Discover what's possible with Pavan.", accent: "#FFB432", vo: "Start your next chapter. Discover what is possible with Pavan today." }
+        ]
+      },
+      nova: {
+        name: "NOVA AI",
+        headerTag: "AUTONOMOUS INTELLIGENCE ENGINE",
+        voice: "GOOGLE AI STUDIO // PUCK",
+        folder: "output_nova_ai",
+        scenes: [
+          { id: 1, start: 0.0, end: 6.0, badge: "NEXT-GEN COGNITION", headline: "SPEED MEETS AUTONOMY", subline: "In the era of hyper-scale intelligence, execution is everything.", accent: "#6366F1", vo: "In the era of hyper-scale intelligence, speed is nothing without autonomy." },
+          { id: 2, start: 6.0, end: 13.0, badge: "INTRODUCING NOVA", headline: "THE COGNITIVE OS", subline: "A reactive operating layer that plans, reasons, and builds with you.", accent: "#00F2FF", vo: "Introducing Nova AI. The cognitive operating layer that thinks, plans, and builds alongside you." },
+          { id: 3, start: 13.0, end: 21.0, badge: "CORE ARCHITECTURE", headline: "ORCHESTRATE. ADAPT. SCALE.", subline: "Self-healing agent swarms and deterministic verification pipelines.", accent: "#10B981", vo: "Real-time orchestration. Self-correcting neural agents. Unbounded execution." },
+          { id: 4, start: 21.0, end: 26.5, badge: "ENTERPRISE PROVEN", headline: "BUILT FOR PRODUCTION", subline: "Trusted by forward-thinking engineering teams globally.", accent: "#F43F5E", vo: "Empowering developers and enterprise teams to pioneer the future of computing." },
+          { id: 5, start: 26.5, end: 30.0, badge: "LAUNCH TODAY", headline: "JOIN THE REVOLUTION", subline: "Deploy your first autonomous agent at nova-ai.io.", accent: "#FFB432", vo: "Deploy your first autonomous agent today at nova ai dot io." }
+        ]
+      }
+    };
+
+    let activeBrandKey = "pavan";
+    let activeRatio = "16/9";
+    let isPlaying = false;
+    let currentTime = 0.0;
+    const TOTAL_DURATION = 30.0;
+    let lastTimestamp = 0;
+    let playerMode = "canvas"; // 'canvas' or 'rendered'
+
+    // Elements
+    const canvas = document.getElementById("videoCanvas");
+    const ctx = canvas.getContext("2d");
+    const renderedVideo = document.getElementById("renderedVideo");
+    const canvasWrapper = document.getElementById("canvasWrapper");
+    const hudTime = document.getElementById("hudTime");
+    const hudBrandTag = document.getElementById("hudBrandTag");
+    const timeDisplay = document.getElementById("timeDisplay");
+    const timelineFill = document.getElementById("timelineFill");
+    const timelineHandle = document.getElementById("timelineHandle");
+    const btnPlay = document.getElementById("btnPlay");
+    const btnRewind = document.getElementById("btnRewind");
+    const sceneList = document.getElementById("sceneList");
+    const voiceBadgeText = document.getElementById("voiceBadgeText");
+    const studioBrandTitle = document.getElementById("studioBrandTitle");
+    const audioStemVoice = document.getElementById("audioStemVoice");
+    const audioStemMix = document.getElementById("audioStemMix");
+    const fileDownloadList = document.getElementById("fileDownloadList");
+
+    // Initialize UI
+    function renderBrandUI() {
+      const b = BRANDS[activeBrandKey];
+      studioBrandTitle.innerText = `${b.name} // Video Production Suite`;
+      voiceBadgeText.innerText = b.voice;
+      hudBrandTag.innerText = `${b.name} // 1080P MASTER`;
+      audioStemVoice.src = `${b.folder}/isolated_voiceover_track.wav`;
+      audioStemMix.src = `${b.folder}/soundtrack.wav`;
+
+      // Render Scene Cards
+      sceneList.innerHTML = "";
+      b.scenes.forEach((s) => {
+        const card = document.createElement("div");
+        card.className = "scene-card";
+        card.id = `sceneCard-${s.id}`;
+        card.innerHTML = `
+          <div class="scene-card-header">
+            <span class="scene-num">SCENE 0${s.id} // ${s.badge}</span>
+            <span class="scene-time">${s.start.toFixed(1)}s - ${s.end.toFixed(1)}s</span>
+          </div>
+          <div class="scene-title">${s.headline}</div>
+          <div class="scene-vo">"${s.vo}"</div>
+        `;
+        card.addEventListener("click", () => seekTo(s.start));
+        sceneList.appendChild(card);
+      });
+
+      // Render File Download List
+      const slug = b.name.toLowerCase().replace(" ", "_");
+      fileDownloadList.innerHTML = `
+        <div class="file-card">
+          <div class="file-icon">MP4</div>
+          <div class="file-meta">
+            <strong>${slug}_promo_1080p_16x9.mp4</strong>
+            <span>1920x1080 Landscape • 30 FPS • Google AI Studio Voice</span>
+          </div>
+          <a href="${b.folder}/${slug}_promo_1080p_16x9.mp4" class="btn-dl" download>Download</a>
+        </div>
+        <div class="file-card">
+          <div class="file-icon">MP4</div>
+          <div class="file-meta">
+            <strong>${slug}_promo_1080p_1x1.mp4</strong>
+            <span>1080x1080 Square • 30 FPS • Social Feed</span>
+          </div>
+          <a href="${b.folder}/${slug}_promo_1080p_1x1.mp4" class="btn-dl" download>Download</a>
+        </div>
+        <div class="file-card">
+          <div class="file-icon">MP4</div>
+          <div class="file-meta">
+            <strong>${slug}_promo_1080p_9x16.mp4</strong>
+            <span>1080x1920 Vertical • 30 FPS • Reels/TikTok/Shorts</span>
+          </div>
+          <a href="${b.folder}/${slug}_promo_1080p_9x16.mp4" class="btn-dl" download>Download</a>
+        </div>
+        <div class="file-card">
+          <div class="file-icon">PNG</div>
+          <div class="file-meta">
+            <strong>storyboard_contact_sheet.png</strong>
+            <span>1920x1080 Visual 5-Keyframe Sheet</span>
+          </div>
+          <a href="${b.folder}/storyboard_contact_sheet.png" class="btn-dl" download>Download</a>
+        </div>
+      `;
+
+      updateRenderedVideoSrc();
+    }
+
+    function updateRenderedVideoSrc() {
+      const b = BRANDS[activeBrandKey];
+      const slug = b.name.toLowerCase().replace(" ", "_");
+      let fmt = "16x9";
+      if (activeRatio === "1/1") fmt = "1x1";
+      if (activeRatio === "9/16") fmt = "9x16";
+      renderedVideo.src = `${b.folder}/${slug}_promo_1080p_${fmt}.mp4`;
+    }
+
+    // Brand Switch
+    document.getElementById("btnSelectPavan").addEventListener("click", () => {
+      activeBrandKey = "pavan";
+      document.getElementById("btnSelectPavan").classList.add("active");
+      document.getElementById("btnSelectNova").classList.remove("active");
+      renderBrandUI();
+    });
+
+    document.getElementById("btnSelectNova").addEventListener("click", () => {
+      activeBrandKey = "nova";
+      document.getElementById("btnSelectNova").classList.add("active");
+      document.getElementById("btnSelectPavan").classList.remove("active");
+      renderBrandUI();
+    });
+
+    // Ratio Switch
+    document.querySelectorAll(".toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".toggle-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeRatio = btn.dataset.ratio;
+        canvasWrapper.className = "canvas-wrapper";
+        if (activeRatio === "16/9") {
+          canvasWrapper.classList.add("aspect-16-9");
+          canvas.width = 1920; canvas.height = 1080;
+        } else if (activeRatio === "1/1") {
+          canvasWrapper.classList.add("aspect-1-1");
+          canvas.width = 1080; canvas.height = 1080;
+        } else if (activeRatio === "9/16") {
+          canvasWrapper.classList.add("aspect-9-16");
+          canvas.width = 1080; canvas.height = 1920;
+        }
+        updateRenderedVideoSrc();
+      });
+    });
+
+    // Player Mode
+    document.getElementById("modeCanvas").addEventListener("click", () => {
+      playerMode = "canvas";
+      document.getElementById("modeCanvas").classList.add("active");
+      document.getElementById("modeRendered").classList.remove("active");
+      canvas.style.display = "block";
+      renderedVideo.style.display = "none";
+      renderedVideo.pause();
+    });
+
+    document.getElementById("modeRendered").addEventListener("click", () => {
+      playerMode = "rendered";
+      document.getElementById("modeRendered").classList.add("active");
+      document.getElementById("modeCanvas").classList.remove("active");
+      canvas.style.display = "none";
+      renderedVideo.style.display = "block";
+      renderedVideo.play();
+    });
+
+    // Tabs
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-content").forEach((c) => c.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab${btn.dataset.tab.charAt(0).toUpperCase() + btn.dataset.tab.slice(1)}`).classList.add("active");
+      });
+    });
+
+    // Canvas Drawing
+    function renderCanvasFrame(t) {
+      const b = BRANDS[activeBrandKey];
+      const w = canvas.width;
+      const h = canvas.height;
+      const cx = w / 2;
+      const cy = h / 2;
+
+      let scene = b.scenes[b.scenes.length - 1];
+      for (let s of b.scenes) {
+        if (t >= s.start && t < s.end) { scene = s; break; }
+      }
+
+      const localT = t - scene.start;
+      const sceneDur = scene.end - scene.start;
+      let alpha = 1.0;
+      if (localT < 0.4) alpha = localT / 0.4;
+      else if (sceneDur - localT < 0.4) alpha = (sceneDur - localT) / 0.4;
+      alpha = Math.max(0, Math.min(1, alpha));
+
+      // Highlight active scene card
+      document.querySelectorAll(".scene-card").forEach((c) => c.classList.remove("active"));
+      const activeCard = document.getElementById(`sceneCard-${scene.id}`);
+      if (activeCard) activeCard.classList.add("active");
+
+      // BG
+      ctx.fillStyle = "#07090e";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid
+      const spacing = w > 1200 ? 80 : 60;
+      const offset = (t * 24) % spacing;
+      ctx.strokeStyle = "rgba(0, 242, 255, 0.05)";
+      ctx.lineWidth = 1;
+      for (let x = -spacing; x < w + spacing; x += spacing) {
+        ctx.beginPath(); ctx.moveTo(x + offset, 0); ctx.lineTo(x + offset, h); ctx.stroke();
+      }
+      for (let y = -spacing; y < h + spacing; y += spacing) {
+        ctx.beginPath(); ctx.moveTo(0, y + offset); ctx.lineTo(w, y + offset); ctx.stroke();
+      }
+
+      // Glow
+      const glowRad = Math.min(w, h) * (0.35 + 0.03 * Math.sin(t * 3));
+      const grad = ctx.createRadialGradient(cx, cy, 10, cx, cy, glowRad);
+      grad.addColorStop(0, `${scene.accent}33`);
+      grad.addColorStop(1, "transparent");
+      ctx.fillStyle = grad;
+      ctx.beginPath(); ctx.arc(cx, cy, glowRad, 0, Math.PI * 2); ctx.fill();
+
+      // Ring
+      const ringRad = Math.min(w, h) * 0.26;
+      const numPts = 6;
+      const rot = t * 0.6;
+      const points = [];
+      for (let i = 0; i < numPts; i++) {
+        const angle = rot + (i * 2 * Math.PI) / numPts;
+        points.push({ x: cx + ringRad * Math.cos(angle), y: cy + ringRad * Math.sin(angle) });
+      }
+      ctx.strokeStyle = `${scene.accent}55`;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      for (let i = 0; i < numPts; i++) {
+        const p1 = points[i]; const p2 = points[(i + 1) % numPts];
+        ctx.moveTo(p1.x, p1.y); ctx.lineTo(p2.x, p2.y);
+      }
+      ctx.stroke();
+
+      points.forEach((p) => {
+        ctx.fillStyle = scene.accent;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 5, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Typography
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      const slideY = 20 * (1 - alpha);
+      const textCenterY = cy - h * 0.04 + slideY;
+
+      // Badge
+      ctx.font = `700 ${Math.floor(w * 0.016)}px 'JetBrains Mono', monospace`;
+      const bw = ctx.measureText(scene.badge).width;
+      const bh = Math.floor(w * 0.016) + 12;
+      const bx = cx - bw / 2;
+      const by = textCenterY - h * 0.12;
+
+      ctx.fillStyle = "rgba(20, 27, 45, 0.9)";
+      ctx.strokeStyle = scene.accent;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(bx - 16, by - bh / 2, bw + 32, bh, 14);
+      ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = scene.accent;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(scene.badge, cx, by);
+
+      // Headline
+      ctx.font = `800 ${Math.floor(w * 0.045)}px 'Plus Jakarta Sans', sans-serif`;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillText(scene.headline, cx, textCenterY);
+
+      // Subline
+      ctx.font = `500 ${Math.floor(w * 0.022)}px 'Plus Jakarta Sans', sans-serif`;
+      ctx.fillStyle = "#94A3B8";
+      ctx.fillText(scene.subline, cx, textCenterY + h * 0.09);
+      ctx.restore();
+    }
+
+    // Animation Loop
+    function animate(timestamp) {
+      if (!lastTimestamp) lastTimestamp = timestamp;
+      const delta = (timestamp - lastTimestamp) / 1000;
+      lastTimestamp = timestamp;
+
+      if (isPlaying && playerMode === "canvas") {
+        currentTime += delta;
+        if (currentTime >= TOTAL_DURATION) currentTime = 0;
+      } else if (playerMode === "rendered") {
+        currentTime = renderedVideo.currentTime || 0;
+      }
+
+      if (playerMode === "canvas") {
+        renderCanvasFrame(currentTime);
+      }
+      updateTimelineUI();
+      requestAnimationFrame(animate);
+    }
+
+    function updateTimelineUI() {
+      const secs = (currentTime % 60).toFixed(1);
+      timeDisplay.innerText = `00:${secs.padStart(4, "0")} / 00:30.0`;
+      hudTime.innerText = `00:00:${Math.floor(currentTime).toString().padStart(2, "0")} / 00:00:30`;
+      const pct = (currentTime / TOTAL_DURATION) * 100;
+      timelineFill.style.width = `${pct}%`;
+      timelineHandle.style.left = `${pct}%`;
+    }
+
+    function seekTo(targetTime) {
+      currentTime = Math.max(0, Math.min(TOTAL_DURATION, targetTime));
+      if (playerMode === "rendered") renderedVideo.currentTime = currentTime;
+      updateTimelineUI();
+    }
+
+    // Controls
+    btnPlay.addEventListener("click", () => {
+      if (playerMode === "rendered") {
+        if (renderedVideo.paused) { renderedVideo.play(); isPlaying = true; }
+        else { renderedVideo.pause(); isPlaying = false; }
+      } else {
+        isPlaying = !isPlaying;
+      }
+      btnPlay.innerHTML = isPlaying
+        ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`
+        : `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"/></svg>`;
+    });
+
+    btnRewind.addEventListener("click", () => seekTo(0));
+
+    document.getElementById("timelineBarWrap").addEventListener("click", (e) => {
+      const rect = document.getElementById("timelineBar").getBoundingClientRect();
+      const clickX = e.clientX - rect.left;
+      const ratio = Math.max(0, Math.min(1, clickX / rect.width));
+      seekTo(ratio * TOTAL_DURATION);
+    });
+
+    // Start
+    renderBrandUI();
+    requestAnimationFrame(animate);
+  </script>
+</body>
+</html>

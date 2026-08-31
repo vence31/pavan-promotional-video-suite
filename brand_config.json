@@ -1,0 +1,90 @@
+{
+  "brand": {
+    "name": "PAVAN",
+    "header_tag": "OFFICIAL PROMO",
+    "primary_font": "arialbd.ttf",
+    "body_font": "arial.ttf"
+  },
+  "audio": {
+    "bpm": 110,
+    "sample_rate": 44100,
+    "duration_sec": 30.0,
+    "enable_tts": true,
+    "tts_provider": "google_ai_studio",
+    "voice_name": "Charon",
+    "tts_rate": 0,
+    "chords": [
+      [130.81, 155.56, 196.00],
+      [103.83, 130.81, 155.56],
+      [155.56, 196.00, 233.08],
+      [116.54, 146.83, 174.61]
+    ]
+  },
+  "scenes": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "badge": "VISION & LEADERSHIP",
+      "headline": "MEET PAVAN",
+      "subline": "Turning bold ambition into structured momentum.",
+      "accent": [255, 180, 50],
+      "vo": "In a world that moves fast, how do you turn big ideas into lasting momentum?"
+    },
+    {
+      "start": 6.0,
+      "end": 13.0,
+      "badge": "THE APPROACH",
+      "headline": "PRECISION IN MOTION",
+      "subline": "Cutting through the noise with clarity, strategy, and execution.",
+      "accent": [56, 189, 248],
+      "vo": "Noise slows us down. But clarity creates direction."
+    },
+    {
+      "start": 13.0,
+      "end": 21.0,
+      "badge": "CORE PILLARS",
+      "headline": "INNOVATE. EXECUTE. SCALE.",
+      "subline": "Delivering measurable results across modern digital landscapes.",
+      "accent": [52, 211, 153],
+      "vo": "Meet Pavan. Blending strategic innovation with relentless execution to scale what matters."
+    },
+    {
+      "start": 21.0,
+      "end": 26.5,
+      "badge": "GLOBAL IMPACT",
+      "headline": "TRUSTED BY VISIONARIES",
+      "subline": "Empowering businesses and communities to reach the next horizon.",
+      "accent": [168, 85, 247],
+      "vo": "Trusted by innovators and teams across the digital landscape."
+    },
+    {
+      "start": 26.5,
+      "end": 30.0,
+      "badge": "CONNECT TODAY",
+      "headline": "START YOUR JOURNEY",
+      "subline": "Discover what's possible with Pavan.",
+      "accent": [255, 180, 50],
+      "vo": "Start your next chapter. Discover what is possible with Pavan today."
+    }
+  ],
+  "formats": [
+    {
+      "name": "16x9",
+      "width": 1920,
+      "height": 1080,
+      "fps": 30
+    },
+    {
+      "name": "1x1",
+      "width": 1080,
+      "height": 1080,
+      "fps": 30
+    },
+    {
+      "name": "9x16",
+      "width": 1080,
+      "height": 1920,
+      "fps": 30
+    }
+  ]
+}
